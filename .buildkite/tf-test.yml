@@ -1,13 +1,8 @@
 agents:
   queue: test
-env:
-  BUILDKITE_PLUGINS_ALWAYS_CLONE_FRESH: "true"
 steps:
-  - label: "exact case"
-    command: "echo ok"
-    plugins:
-      - https://github.com/PriyaSudip/monorepo-diff-buildkite-plugin.git#v1.10: ~
-  - label: "lowercase"
-    command: "echo ok"
-    plugins:
-      - https://github.com/priyasudip/monorepo-diff-buildkite-plugin.git#v1.10: ~
+  - label: "token casing test"
+    command: |
+      echo "Pipeline repo:"
+      printenv BUILDKITE_REPO
+      printf 'protocol=https\nhost=github.com\npath=PriyaSudip/starter.git\n\n' | buildkite-agent git-credentials-helper get > /dev/null && echo "ISSUED" || echo "REFUSED"
