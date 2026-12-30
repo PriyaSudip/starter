@@ -1,6 +1,6 @@
 steps:
   - label: "test str"
-    command: echo "hello"
+    command: echo "hello "
   
   - label: "test env"
     command: echo "${build}"
