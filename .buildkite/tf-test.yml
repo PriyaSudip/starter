@@ -1,8 +1,13 @@
+agents:
+  queue: test
+env:
+  BUILDKITE_PLUGINS_ALWAYS_CLONE_FRESH: "true"
 steps:
-  - label: "test str"
-    command: echo "hello "
-  
-  - label: "test env"
-    command: echo "${build}"
-  
-  
+  - label: "exact case"
+    command: "echo ok"
+    plugins:
+      - https://github.com/PriyaSudip/monorepo-diff-buildkite-plugin.git#v1.10: ~
+  - label: "lowercase"
+    command: "echo ok"
+    plugins:
+      - https://github.com/priyasudip/monorepo-diff-buildkite-plugin.git#v1.10: ~
